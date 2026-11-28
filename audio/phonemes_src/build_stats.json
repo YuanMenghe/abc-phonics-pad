@@ -1,0 +1,452 @@
+[
+  {
+    "letter": "A",
+    "regions": [
+      [
+        0.35,
+        0.89
+      ]
+    ],
+    "chosen_s": [
+      0.35,
+      0.89
+    ],
+    "phoneme_dur": 0.54,
+    "total_dur": 2.49,
+    "peak_dbfs": -1.8,
+    "phoneme_rms_dbfs": -24.8
+  },
+  {
+    "letter": "B",
+    "regions": [
+      [
+        0.38,
+        0.74
+      ]
+    ],
+    "chosen_s": [
+      0.38,
+      0.74
+    ],
+    "phoneme_dur": 0.36,
+    "total_dur": 2.01,
+    "peak_dbfs": -1.7,
+    "phoneme_rms_dbfs": -16.42
+  },
+  {
+    "letter": "C",
+    "regions": [
+      [
+        0.41,
+        0.68
+      ],
+      [
+        0.98,
+        1.05
+      ]
+    ],
+    "chosen_s": [
+      0.41,
+      0.68
+    ],
+    "phoneme_dur": 0.27,
+    "total_dur": 1.7,
+    "peak_dbfs": -1.5,
+    "phoneme_rms_dbfs": -16.19
+  },
+  {
+    "letter": "D",
+    "regions": [
+      [
+        0.44,
+        0.74
+      ]
+    ],
+    "chosen_s": [
+      0.44,
+      0.74
+    ],
+    "phoneme_dur": 0.3,
+    "total_dur": 2.01,
+    "peak_dbfs": -1.52,
+    "phoneme_rms_dbfs": -18.42
+  },
+  {
+    "letter": "E",
+    "regions": [
+      [
+        0.3,
+        0.69
+      ]
+    ],
+    "chosen_s": [
+      0.3,
+      0.69
+    ],
+    "phoneme_dur": 0.39,
+    "total_dur": 2.04,
+    "peak_dbfs": -1.68,
+    "phoneme_rms_dbfs": -18.93
+  },
+  {
+    "letter": "F",
+    "regions": [
+      [
+        0.35,
+        0.91
+      ]
+    ],
+    "chosen_s": [
+      0.35,
+      0.91
+    ],
+    "phoneme_dur": 0.56,
+    "total_dur": 2.51,
+    "peak_dbfs": -4.45,
+    "phoneme_rms_dbfs": -19.71
+  },
+  {
+    "letter": "G",
+    "regions": [
+      [
+        0.26,
+        0.66
+      ]
+    ],
+    "chosen_s": [
+      0.26,
+      0.66
+    ],
+    "phoneme_dur": 0.4,
+    "total_dur": 2.04,
+    "peak_dbfs": -1.56,
+    "phoneme_rms_dbfs": -19.68
+  },
+  {
+    "letter": "H",
+    "regions": [
+      [
+        0.45,
+        0.78
+      ]
+    ],
+    "chosen_s": [
+      0.45,
+      0.78
+    ],
+    "phoneme_dur": 0.33,
+    "total_dur": 1.92,
+    "peak_dbfs": -1.51,
+    "phoneme_rms_dbfs": -17.91
+  },
+  {
+    "letter": "I",
+    "regions": [
+      [
+        0.56,
+        0.96
+      ]
+    ],
+    "chosen_s": [
+      0.56,
+      0.96
+    ],
+    "phoneme_dur": 0.4,
+    "total_dur": 2.22,
+    "peak_dbfs": -1.5,
+    "phoneme_rms_dbfs": -16.06
+  },
+  {
+    "letter": "J",
+    "regions": [
+      [
+        0.47,
+        0.8
+      ]
+    ],
+    "chosen_s": [
+      0.47,
+      0.8
+    ],
+    "phoneme_dur": 0.33,
+    "total_dur": 2.06,
+    "peak_dbfs": -1.57,
+    "phoneme_rms_dbfs": -15.99
+  },
+  {
+    "letter": "K",
+    "regions": [
+      [
+        0.39,
+        0.66
+      ]
+    ],
+    "chosen_s": [
+      0.39,
+      0.66
+    ],
+    "phoneme_dur": 0.27,
+    "total_dur": 1.8,
+    "peak_dbfs": -1.65,
+    "phoneme_rms_dbfs": -17.77
+  },
+  {
+    "letter": "L",
+    "regions": [
+      [
+        0.46,
+        1.05
+      ]
+    ],
+    "chosen_s": [
+      0.46,
+      1.05
+    ],
+    "phoneme_dur": 0.59,
+    "total_dur": 2.67,
+    "peak_dbfs": -2.92,
+    "phoneme_rms_dbfs": -16.21
+  },
+  {
+    "letter": "M",
+    "regions": [
+      [
+        0.3,
+        0.97
+      ]
+    ],
+    "chosen_s": [
+      0.3,
+      0.97
+    ],
+    "phoneme_dur": 0.67,
+    "total_dur": 2.78,
+    "peak_dbfs": -4.07,
+    "phoneme_rms_dbfs": -16.33
+  },
+  {
+    "letter": "N",
+    "regions": [
+      [
+        0.31,
+        0.97
+      ],
+      [
+        1.06,
+        1.13
+      ]
+    ],
+    "chosen_s": [
+      0.31,
+      0.97
+    ],
+    "phoneme_dur": 0.66,
+    "total_dur": 2.76,
+    "peak_dbfs": -2.36,
+    "phoneme_rms_dbfs": -16.46
+  },
+  {
+    "letter": "O",
+    "regions": [
+      [
+        0.53,
+        1.14
+      ]
+    ],
+    "chosen_s": [
+      0.53,
+      1.14
+    ],
+    "phoneme_dur": 0.61,
+    "total_dur": 2.85,
+    "peak_dbfs": -1.53,
+    "phoneme_rms_dbfs": -20.26
+  },
+  {
+    "letter": "P",
+    "regions": [
+      [
+        0.47,
+        0.97
+      ]
+    ],
+    "chosen_s": [
+      0.47,
+      0.97
+    ],
+    "phoneme_dur": 0.5,
+    "total_dur": 2.24,
+    "peak_dbfs": -1.51,
+    "phoneme_rms_dbfs": -14.92
+  },
+  {
+    "letter": "Q",
+    "regions": [
+      [
+        0.43,
+        0.68
+      ]
+    ],
+    "chosen_s": [
+      0.43,
+      0.68
+    ],
+    "phoneme_dur": 0.25,
+    "total_dur": 2.01,
+    "peak_dbfs": -1.89,
+    "phoneme_rms_dbfs": -15.25
+  },
+  {
+    "letter": "R",
+    "regions": [
+      [
+        0.38,
+        1.0
+      ]
+    ],
+    "chosen_s": [
+      0.38,
+      1.0
+    ],
+    "phoneme_dur": 0.62,
+    "total_dur": 2.6,
+    "peak_dbfs": -1.51,
+    "phoneme_rms_dbfs": -17.49
+  },
+  {
+    "letter": "S",
+    "regions": [
+      [
+        0.29,
+        0.91
+      ]
+    ],
+    "chosen_s": [
+      0.29,
+      0.91
+    ],
+    "phoneme_dur": 0.62,
+    "total_dur": 2.66,
+    "peak_dbfs": -5.28,
+    "phoneme_rms_dbfs": -20.47
+  },
+  {
+    "letter": "T",
+    "regions": [
+      [
+        0.48,
+        0.71
+      ]
+    ],
+    "chosen_s": [
+      0.48,
+      0.71
+    ],
+    "phoneme_dur": 0.23,
+    "total_dur": 1.91,
+    "peak_dbfs": -2.05,
+    "phoneme_rms_dbfs": -18.84
+  },
+  {
+    "letter": "U",
+    "regions": [
+      [
+        0.64,
+        1.13
+      ]
+    ],
+    "chosen_s": [
+      0.64,
+      1.13
+    ],
+    "phoneme_dur": 0.49,
+    "total_dur": 2.57,
+    "peak_dbfs": -1.51,
+    "phoneme_rms_dbfs": -18.54
+  },
+  {
+    "letter": "V",
+    "regions": [
+      [
+        0.56,
+        0.98
+      ]
+    ],
+    "chosen_s": [
+      0.56,
+      0.98
+    ],
+    "phoneme_dur": 0.42,
+    "total_dur": 2.25,
+    "peak_dbfs": -1.53,
+    "phoneme_rms_dbfs": -15.75
+  },
+  {
+    "letter": "W",
+    "regions": [
+      [
+        0.5,
+        0.83
+      ]
+    ],
+    "chosen_s": [
+      0.5,
+      0.83
+    ],
+    "phoneme_dur": 0.33,
+    "total_dur": 2.04,
+    "peak_dbfs": -1.53,
+    "phoneme_rms_dbfs": -15.82
+  },
+  {
+    "letter": "X",
+    "regions": [
+      [
+        0.47,
+        1.08
+      ]
+    ],
+    "chosen_s": [
+      0.47,
+      1.08
+    ],
+    "phoneme_dur": 0.61,
+    "total_dur": 2.61,
+    "peak_dbfs": -3.57,
+    "phoneme_rms_dbfs": -19.8
+  },
+  {
+    "letter": "Y",
+    "regions": [
+      [
+        0.48,
+        0.88
+      ]
+    ],
+    "chosen_s": [
+      0.48,
+      0.88
+    ],
+    "phoneme_dur": 0.4,
+    "total_dur": 2.37,
+    "peak_dbfs": -1.5,
+    "phoneme_rms_dbfs": -16.9
+  },
+  {
+    "letter": "Z",
+    "regions": [
+      [
+        0.38,
+        1.34
+      ]
+    ],
+    "chosen_s": [
+      0.38,
+      1.34
+    ],
+    "phoneme_dur": 0.96,
+    "total_dur": 3.41,
+    "peak_dbfs": -3.47,
+    "phoneme_rms_dbfs": -18.38
+  }
+]

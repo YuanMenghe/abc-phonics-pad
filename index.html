@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <title>ABC 自然拼读小键盘</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>(function(){try{var p=new URLSearchParams(location.search).get('theme');if(p){localStorage.setItem('abc-theme-v2',p);}var t=p||localStorage.getItem('abc-theme-v2')||'soft';if(t&&t!=='classic'){document.documentElement.dataset.theme=t;}}catch(e){}})();</script>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/themes.css" />
+</head>
+<body>
+  <div id="app" data-mode="tap">
+    <header class="topbar">
+      <div class="brand" aria-label="ABC Phonics Pad">
+        <span class="brand-badge">Aa</span>
+        <span class="brand-title">拼读小键盘</span>
+      </div>
+
+      <nav class="mode-switch" aria-label="学习模式切换">
+        <button type="button" class="mode-pill active" data-mode="tap">
+          <span class="pill-ico">🎵</span>
+          <span class="pill-txt">认一认</span>
+        </button>
+        <button type="button" class="mode-pill" data-mode="learn">
+          <span class="pill-ico">✨</span>
+          <span class="pill-txt">看一看</span>
+        </button>
+        <button type="button" class="mode-pill" data-mode="game">
+          <span class="pill-ico">🎯</span>
+          <span class="pill-txt">考一考</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-toggle-layout" class="tool-pill tool-layout">⌨️ 仿真键盘</button>
+        <button type="button" id="btn-abc-song" class="tool-pill tool-song">🎵 字母歌</button>
+        <button type="button" id="btn-random" class="tool-pill tool-random">🎲 随机</button>
+      </div>
+    </header>
+
+    <main id="workspace">
+      <section id="board-column">
+        <!-- Game Prompt Bar (visible when data-mode="game") -->
+        <div id="game-banner" role="region" aria-label="考一考小游戏">
+          <div class="game-top">
+            <div class="game-challenges">
+              <button type="button" class="challenge-pill active" data-challenge="letter">🔊 听字母</button>
+              <button type="button" class="challenge-pill" data-challenge="sound">🗣️ 听拼读</button>
+              <button type="button" class="challenge-pill" data-challenge="baby">🐣 找小宝宝</button>
+              <button type="button" class="challenge-pill" data-challenge="write">✏️ 写一写</button>
+            </div>
+            <div class="game-meta">
+              <span class="score-pill">⭐ <strong id="game-score">0</strong></span>
+              <button type="button" id="game-repeat-btn" class="repeat-btn">🔊 再听</button>
+            </div>
+          </div>
+          <div id="game-prompt-text" class="game-prompt">仔细听一听，在键盘上找出这个字母吧！</div>
+          <div id="game-baby-tray" class="game-baby-tray">
+            <div class="baby-mom-wrap">
+              <span class="baby-mom-label">大字母妈妈</span>
+              <span id="game-baby-mom" class="baby-mom-letter">B</span>
+            </div>
+            <div id="game-baby-choices" class="baby-choices"></div>
+          </div>
+        </div>
+
+        <!-- 26 Jelly Keys Board -->
+        <div id="board-wrap">
+          <div id="board-grid" data-layout="wall"></div>
+        </div>
+
+        <!-- Bottom Word Strip (visible in Tap mode, fills remaining space below keys) -->
+        <div id="stage-bar" role="region" aria-label="当前选中字母与拼读单词">
+          <div class="stage-main">
+            <div id="stage-pair" class="stage-pair"><span class="pair-upper">A</span><span class="pair-lower">a</span></div>
+            <div id="stage-emoji" class="stage-emoji">🍎</div>
+            <div class="stage-info">
+              <div id="stage-word" class="stage-word">apple · 苹果</div>
+              <div id="stage-phonics" class="stage-phonics">/æ/ · /æ/ · apple</div>
+            </div>
+          </div>
+          <button type="button" id="stage-go-learn" class="stage-cta">
+            <span>▶</span>
+            <span>看一看</span>
+          </button>
+          <div id="stage-words" class="stage-words"></div>
+        </div>
+      </section>
+
+      <!-- Independent Learn Page (visible when data-mode="learn") -->
+      <aside id="theater-panel" data-group="0" aria-label="字母看一看">
+        <div class="theater-card">
+          <div class="theater-head">
+            <button type="button" id="theater-prev" class="nav-circle" aria-label="上一个字母">‹</button>
+            <div class="theater-title-group">
+              <div id="theater-letter-pair" class="theater-pair">
+                <span class="pair-upper">A</span><span class="pair-lower">a</span>
+              </div>
+              <span id="theater-type-badge" class="type-badge is-vowel">👑 元音宝宝</span>
+            </div>
+            <div class="theater-head-actions">
+              <button type="button" id="theater-next" class="nav-circle" aria-label="下一个字母">›</button>
+            </div>
+          </div>
+
+          <p id="theater-shape-tip" class="shape-tip">大 A 像尖尖小房子，小 a 圆圆单肚皮！</p>
+
+          <div id="theater-hero" class="theater-hero">
+            <div id="view-show" class="hero-view active">
+              <div id="video-player-wrap" class="video-wrap">
+                <video id="theater-video" controls playsinline preload="metadata"></video>
+                <button type="button" id="video-play-btn" class="big-replay-btn">▶ 点我看视频</button>
+              </div>
+
+              <div id="svg-show-stage" class="svg-show-stage active">
+                <svg id="show-strokes-svg" viewBox="0 0 400 205" aria-label="字母笔顺动画"></svg>
+                <button type="button" id="show-replay-btn" class="big-replay-btn">▶ 再看一遍</button>
+                <div class="show-footer">
+                  <div class="show-popups">
+                    <span id="show-emoji-pop" class="show-emoji-pop">🍎</span>
+                    <span id="show-phonics-pop" class="show-phonics-pop">/æ/ · apple</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <nav id="learn-picker" class="learn-picker" aria-label="选择字母"></nav>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Full-Screen Finger Writing Challenge Modal (Game: write) -->
+  <div id="write-modal" class="write-modal" role="dialog" aria-modal="true" aria-label="写一写描红挑战">
+    <div class="write-head">
+      <div class="write-title">✏️ 写一写</div>
+      <div class="write-head-right">
+        <span class="score-pill">⭐ <strong id="write-score">0</strong></span>
+        <button type="button" id="write-repeat-btn" class="repeat-btn">🔊 再听</button>
+        <button type="button" id="write-close-btn" class="nav-circle close-btn" aria-label="退出写一写">✕</button>
+      </div>
+    </div>
+
+    <div id="write-prompt-text" class="write-prompt-text">听一听，先写大写，再写小写！</div>
+
+    <div id="write-steps" class="write-steps">
+      <span id="write-step-upper" class="step-pill is-current">1. 写大写 A</span>
+      <span id="write-step-lower" class="step-pill">2. 写小写 a</span>
+    </div>
+
+    <div class="write-progress-row">
+      <div class="trace-progress-track">
+        <div id="trace-progress-fill" class="trace-progress-fill"></div>
+      </div>
+      <span id="trace-progress-text" class="trace-progress-text">0%</span>
+    </div>
+
+    <div id="trace-pad" class="trace-pad">
+      <svg id="trace-guide-svg" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <canvas id="trace-canvas"></canvas>
+      <div id="trace-stamp" class="trace-stamp">⭐ 写得真棒！</div>
+    </div>
+
+    <div class="write-foot">
+      <button type="button" id="trace-clear-btn" class="mini-pill write-clear-btn">🧹 重写</button>
+    </div>
+  </div>
+
+  <!-- 100-Point Full-Screen Reward Overlay -->
+  <div id="reward-overlay" class="reward-overlay" role="dialog" aria-modal="true" aria-label="100分满分奖励">
+    <div class="reward-card">
+      <div class="reward-trophy">🏆</div>
+      <div class="reward-title">100 分！</div>
+      <div class="reward-sub">你真棒！</div>
+    </div>
+  </div>
+
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+/* ==========================================================================
+   Candidate Color Themes (soft / montessori / storybook)
+   Loaded after style.css; classic (no data-theme or theme=classic) keeps defaults.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Theme 1: soft — Creamy Macaron Pastels
+   -------------------------------------------------------------------------- */
+:root[data-theme="soft"] {
+  --bg-ivory: #FAF6F0;
+  --bg-tray: #F1EAE0;
+  --border-warm: #E5DACB;
+  --ink-main: #33303F;
+  --ink-soft: #7A7486;
+  --pair-lower: var(--ink-main);
+
+  --g0-bg: #FFF0C2;
+  --g0-solid: #FFF0C2;
+  --g0-border: #F0CF75;
+  --g0-lip: #DDB252;
+  --g0-upper: #C27A0E;
+  --g0-tint: #FFF6DA;
+
+  --g1-bg: #FCE6DF;
+  --g1-solid: #FCE6DF;
+  --g1-border: #F2C0B1;
+  --g1-lip: #E2A08D;
+  --g1-upper: #CF5236;
+  --g1-tint: #FDF0EC;
+
+  --g2-bg: #E2F1E5;
+  --g2-solid: #E2F1E5;
+  --g2-border: #B5D9BE;
+  --g2-lip: #96C6A3;
+  --g2-upper: #3B8A57;
+  --g2-tint: #EEF7F0;
+
+  --g3-bg: #E1ECF8;
+  --g3-solid: #E1ECF8;
+  --g3-border: #B4CDEB;
+  --g3-lip: #93B5DE;
+  --g3-upper: #3A6FB3;
+  --g3-tint: #EDF3FB;
+
+  --g4-bg: #ECE5F7;
+  --g4-solid: #ECE5F7;
+  --g4-border: #CDBEEB;
+  --g4-lip: #B19CDB;
+  --g4-upper: #7250B0;
+  --g4-tint: #F4F0FB;
+}
+
+[data-theme="soft"] body {
+  background-image: none;
+  background-color: var(--bg-ivory);
+}
+
+[data-theme="soft"] #board-wrap {
+  background: #F4EEE5;
+  border-color: #E8DFD2;
+}
+
+[data-theme="soft"] .letter-key.group-0 { --key-face: #FFF0C2; --key-lower: #6B4A12; }
+[data-theme="soft"] .letter-key.group-1 { --key-face: #FCE6DF; --key-lower: #5E3027; }
+[data-theme="soft"] .letter-key.group-2 { --key-face: #E2F1E5; --key-lower: #23452F; }
+[data-theme="soft"] .letter-key.group-3 { --key-face: #E1ECF8; --key-lower: #22385A; }
+[data-theme="soft"] .letter-key.group-4 { --key-face: #ECE5F7; --key-lower: #3B2A5C; }
+
+[data-theme="soft"] .letter-key.is-selected {
+  box-shadow: 0 6px 0 var(--key-lip), 0 0 0 4px #EE7B5F, 0 10px 20px rgba(238, 123, 95, 0.25);
+}
+
+[data-theme="soft"] .letter-key.is-selected:active,
+[data-theme="soft"] .letter-key.is-selected.is-pressed {
+  box-shadow: 0 1px 0 var(--key-lip), 0 0 0 4px #EE7B5F;
+}
+
+[data-theme="soft"] .mode-pill[data-mode="tap"].active {
+  background: #EE7B5F;
+  box-shadow: 0 3px 0 #CF5E43;
+}
+
+[data-theme="soft"] .mode-pill[data-mode="learn"].active {
+  background: #5E8FD8;
+  box-shadow: 0 3px 0 #4472BA;
+}
+
+[data-theme="soft"] .mode-pill[data-mode="game"].active {
+  background: #55A877;
+  box-shadow: 0 3px 0 #3E8A5D;
+}
+
+[data-theme="soft"] .stage-cta {
+  background: #EE7B5F;
+  box-shadow: 0 4px 0 #CF5E43;
+}
+
+[data-theme="soft"] .stage-cta:active {
+  box-shadow: 0 1px 0 #CF5E43;
+}
+
+[data-theme="soft"] .stage-pair .pair-upper {
+  color: var(--g1-upper);
+}
+
+[data-theme="soft"] .stage-phonics {
+  color: #EE7B5F;
+}
+
+[data-theme="soft"] #stage-bar {
+  border-color: var(--border-warm);
+  box-shadow: 0 5px 0 var(--border-warm);
+}
+
+[data-theme="soft"] .tool-pill {
+  border-color: var(--border-warm);
+  box-shadow: 0 3px 0 #DCCFBD;
+}
+
+[data-theme="soft"] .tool-pill:active {
+  box-shadow: 0 1px 0 #DCCFBD;
+}
+
+[data-theme="soft"] .toy-action-key {
+  border-color: var(--border-warm);
+  box-shadow: 0 6px 0 #DCCFBD;
+}
+
+[data-theme="soft"] .toy-action-key:active {
+  box-shadow: 0 1px 0 #DCCFBD;
+}
+
+[data-theme="soft"] .tool-pill.is-playing {
+  background: #EE7B5F;
+  border-color: #CF5E43;
+  box-shadow: 0 3px 0 #CF5E43;
+}
+
+[data-theme="soft"] .toy-action-key.is-playing {
+  background: #EE7B5F;
+  border-color: #CF5E43;
+  box-shadow: 0 6px 0 #CF5E43;
+}
+
+[data-theme="soft"] .brand-badge {
+  background: var(--g0-bg);
+  border-color: var(--g0-border);
+  box-shadow: 0 4px 0 var(--g0-lip);
+  color: var(--g0-upper);
+}
+
+[data-theme="soft"] .big-replay-btn {
+  background: #EE7B5F;
+  border-color: #CF5E43;
+  box-shadow: 0 5px 0 #CF5E43, 0 10px 26px rgba(238, 123, 95, 0.35);
+}
+
+[data-theme="soft"] .picker-key.is-active {
+  border-color: #EE7B5F;
+  box-shadow: 0 3px 0 #CF5E43, 0 0 0 3px #EE7B5F;
+}
+
+[data-theme="soft"] .write-modal {
+  background: var(--bg-ivory);
+}
+
+[data-theme="soft"] .step-pill {
+  border-color: var(--border-warm);
+  color: var(--ink-soft);
+}
+
+[data-theme="soft"] .step-pill.is-current {
+  background: #EE7B5F;
+  border-color: #CF5E43;
+  color: #FFFFFF;
+}
+
+[data-theme="soft"] .step-pill.is-done {
+  background: #55A877;
+  border-color: #3E8A5D;
+  color: #FFFFFF;
+}
+
+[data-theme="soft"] .trace-progress-track {
+  background: #E5DACB;
+}
+
+[data-theme="soft"] .trace-progress-fill {
+  background: linear-gradient(90deg, #96C6A3, #55A877);
+}
+
+[data-theme="soft"] #game-banner {
+  background: #EEF7F0;
+  border-color: #B5D9BE;
+  box-shadow: 0 5px 0 #96C6A3;
+}
+
+[data-theme="soft"] .challenge-pill {
+  border-color: #B5D9BE;
+  color: #23452F;
+}
+
+[data-theme="soft"] .challenge-pill.active {
+  background: #55A877;
+  border-color: #3E8A5D;
+  color: #FFFFFF;
+}
+
+[data-theme="soft"] .repeat-btn {
+  border-color: #B5D9BE;
+  color: #23452F;
+  box-shadow: 0 2px 0 #96C6A3;
+}
+
+[data-theme="soft"] .baby-bubble {
+  border-color: #B5D9BE;
+  box-shadow: 0 4px 0 #96C6A3;
+  color: var(--ink-main);
+}
+
+[data-theme="soft"] .game-prompt {
+  color: #23452F;
+}
+
+[data-theme="soft"] .score-pill {
+  background: #FFF0C2;
+  border-color: #F0CF75;
+  color: #6B4A12;
+}
+
+[data-theme="soft"] .baby-mom-letter {
+  background: #FFF0C2;
+  border-color: #F0CF75;
+  box-shadow: 0 4px 0 #DDB252;
+  color: #C27A0E;
+}
+
+[data-theme="soft"] .shape-tip {
+  background: #FFF6DA;
+  border-color: #F0CF75;
+  color: #6B4A12;
+}
+
+[data-theme="soft"] .stage-word-chip {
+  background: #FFFFFF;
+  border-color: var(--border-warm);
+  box-shadow: 0 3px 0 #DCCFBD;
+}
+
+[data-theme="soft"] .chip-en .hl-char {
+  background: #FCE6DF;
+  color: #CF5236;
+}
+
+[data-theme="soft"] #board-grid.is-singing .letter-key.is-song-active {
+  box-shadow: 0 0 0 5px #EE7B5F, 0 0 28px 8px rgba(238, 123, 95, 0.55), 0 6px 0 var(--key-lip);
+}
+
+/* --------------------------------------------------------------------------
+   Theme 2: montessori — Classic Red Consonants & Blue Vowels
+   -------------------------------------------------------------------------- */
+:root[data-theme="montessori"] {
+  --bg-ivory: #F7F4EE;
+  --bg-tray: #EFEAE1;
+  --border-warm: #E4DED3;
+  --ink-main: #26324A;
+  --ink-soft: #6B7280;
+  --pair-lower: var(--ink-main);
+
+  --g0-bg: #EEF4FE;
+  --g0-solid: #EEF4FE;
+  --g0-border: #BFD3F5;
+  --g0-lip: #A7C1EE;
+  --g0-upper: #2F6BD3;
+  --g0-tint: #EAF1FD;
+
+  --g1-bg: #FFFFFF;
+  --g1-solid: #FFFFFF;
+  --g1-border: #E4DED3;
+  --g1-lip: #D9D2C5;
+  --g1-upper: #D8473B;
+  --g1-tint: #FDECEA;
+
+  --g2-bg: #FFFFFF;
+  --g2-solid: #FFFFFF;
+  --g2-border: #E4DED3;
+  --g2-lip: #D9D2C5;
+  --g2-upper: #D8473B;
+  --g2-tint: #FDECEA;
+
+  --g3-bg: #FFFFFF;
+  --g3-solid: #FFFFFF;
+  --g3-border: #E4DED3;
+  --g3-lip: #D9D2C5;
+  --g3-upper: #D8473B;
+  --g3-tint: #FDECEA;
+
+  --g4-bg: #FFFFFF;
+  --g4-solid: #FFFFFF;
+  --g4-border: #E4DED3;
+  --g4-lip: #D9D2C5;
+  --g4-upper: #D8473B;
+  --g4-tint: #FDECEA;
+}
+
+[data-theme="montessori"] body {
+  background-image: none;
+  background-color: var(--bg-ivory);
+}
+
+[data-theme="montessori"] #board-wrap {
+  background: #FFFFFF;
+  border-color: #E7E1D6;
+}
+
+[data-theme="montessori"] .letter-key.group-0 { --key-face: #EEF4FE; --key-lower: #2F6BD3; }
+[data-theme="montessori"] .letter-key.group-1,
+[data-theme="montessori"] .letter-key.group-2,
+[data-theme="montessori"] .letter-key.group-3,
+[data-theme="montessori"] .letter-key.group-4 { --key-face: #FFFFFF; --key-lower: #D8473B; }
+
+[data-theme="montessori"] .letter-key.is-selected {
+  box-shadow: 0 6px 0 var(--key-lip), 0 0 0 4px #D8473B, 0 10px 20px rgba(216, 71, 59, 0.25);
+}
+
+[data-theme="montessori"] .letter-key.is-selected:active,
+[data-theme="montessori"] .letter-key.is-selected.is-pressed {
+  box-shadow: 0 1px 0 var(--key-lip), 0 0 0 4px #D8473B;
+}
+
+[data-theme="montessori"] .mode-pill[data-mode="tap"].active {
+  background: #D8473B;
+  box-shadow: 0 3px 0 #B23429;
+}
+
+[data-theme="montessori"] .mode-pill[data-mode="learn"].active {
+  background: #2F6BD3;
+  box-shadow: 0 3px 0 #2353A8;
+}
+
+[data-theme="montessori"] .mode-pill[data-mode="game"].active {
+  background: #3E9B67;
+  box-shadow: 0 3px 0 #2E7C51;
+}
+
+[data-theme="montessori"] .stage-cta {
+  background: #D8473B;
+  box-shadow: 0 4px 0 #B23429;
+}
+
+[data-theme="montessori"] .stage-cta:active {
+  box-shadow: 0 1px 0 #B23429;
+}
+
+[data-theme="montessori"] .stage-pair .pair-upper {
+  color: var(--g1-upper);
+}
+
+[data-theme="montessori"] .stage-phonics {
+  color: #D8473B;
+}
+
+[data-theme="montessori"] #stage-bar {
+  border-color: var(--border-warm);
+  box-shadow: 0 5px 0 var(--border-warm);
+}
+
+[data-theme="montessori"] .tool-pill {
+  border-color: var(--border-warm);
+  box-shadow: 0 3px 0 #D9D2C5;
+}
+
+[data-theme="montessori"] .tool-pill:active {
+  box-shadow: 0 1px 0 #D9D2C5;
+}
+
+[data-theme="montessori"] .toy-action-key {
+  border-color: var(--border-warm);
+  box-shadow: 0 6px 0 #D9D2C5;
+}
+
+[data-theme="montessori"] .toy-action-key:active {
+  box-shadow: 0 1px 0 #D9D2C5;
+}
+
+[data-theme="montessori"] .tool-pill.is-playing {
+  background: #D8473B;
+  border-color: #B23429;
+  box-shadow: 0 3px 0 #B23429;
+}
+
+[data-theme="montessori"] .toy-action-key.is-playing {
+  background: #D8473B;
+  border-color: #B23429;
+  box-shadow: 0 6px 0 #B23429;
+}
+
+[data-theme="montessori"] .brand-badge {
+  background: var(--g0-bg);
+  border-color: var(--g0-border);
+  box-shadow: 0 4px 0 var(--g0-lip);
+  color: var(--g0-upper);
+}
+
+/* --------------------------------------------------------------------------
+   Theme 3: storybook — Warm Picture-Book Earth Tones
+   -------------------------------------------------------------------------- */
+:root[data-theme="storybook"] {
+  --bg-ivory: #F6EFE2;
+  --bg-tray: #EFE4D1;
+  --border-warm: #DCCBAE;
+  --ink-main: #3A2F28;
+  --ink-soft: #7C6F64;
+  --pair-lower: var(--ink-main);
+
+  --g0-bg: #FBE7B5;
+  --g0-solid: #FBE7B5;
+  --g0-border: #E2B65A;
+  --g0-lip: #C4952F;
+  --g0-upper: #A86A0C;
+  --g0-tint: #FCF1D6;
+
+  --g1-bg: #FFFAF1;
+  --g1-solid: #FFFAF1;
+  --g1-border: #E9B9A6;
+  --g1-lip: #CF8F78;
+  --g1-upper: #B9472F;
+  --g1-tint: #FBEAE3;
+
+  --g2-bg: #FFFAF1;
+  --g2-solid: #FFFAF1;
+  --g2-border: #C6D3A4;
+  --g2-lip: #A3B57A;
+  --g2-upper: #5E7F2E;
+  --g2-tint: #F1F5E4;
+
+  --g3-bg: #FFFAF1;
+  --g3-solid: #FFFAF1;
+  --g3-border: #A9D0CF;
+  --g3-lip: #7FB4B3;
+  --g3-upper: #22767D;
+  --g3-tint: #E5F2F1;
+
+  --g4-bg: #FFFAF1;
+  --g4-solid: #FFFAF1;
+  --g4-border: #D6B5CB;
+  --g4-lip: #BE92AF;
+  --g4-upper: #85456F;
+  --g4-tint: #F5EAF1;
+}
+
+[data-theme="storybook"] body {
+  background-image: none;
+  background-color: var(--bg-ivory);
+}
+
+[data-theme="storybook"] #board-wrap {
+  background: #EFE5D3;
+  border-color: #DCCDB2;
+}
+
+[data-theme="storybook"] .letter-key.group-0 { --key-face: #FBE7B5; --key-lower: #4A3410; }
+[data-theme="storybook"] .letter-key.group-1,
+[data-theme="storybook"] .letter-key.group-2,
+[data-theme="storybook"] .letter-key.group-3,
+[data-theme="storybook"] .letter-key.group-4 { --key-face: #FFFAF1; --key-lower: #3A2F28; }
+
+[data-theme="storybook"] .letter-key.is-selected {
+  box-shadow: 0 6px 0 var(--key-lip), 0 0 0 4px #C8553D, 0 10px 20px rgba(200, 85, 61, 0.25);
+}
+
+[data-theme="storybook"] .letter-key.is-selected:active,
+[data-theme="storybook"] .letter-key.is-selected.is-pressed {
+  box-shadow: 0 1px 0 var(--key-lip), 0 0 0 4px #C8553D;
+}
+
+[data-theme="storybook"] .mode-pill[data-mode="tap"].active {
+  background: #C8553D;
+  box-shadow: 0 3px 0 #A2412D;
+}
+
+[data-theme="storybook"] .mode-pill[data-mode="learn"].active {
+  background: #2A7F86;
+  box-shadow: 0 3px 0 #1F6268;
+}
+
+[data-theme="storybook"] .mode-pill[data-mode="game"].active {
+  background: #6B8F3A;
+  box-shadow: 0 3px 0 #55732C;
+}
+
+[data-theme="storybook"] .stage-cta {
+  background: #C8553D;
+  box-shadow: 0 4px 0 #A2412D;
+}
+
+[data-theme="storybook"] .stage-cta:active {
+  box-shadow: 0 1px 0 #A2412D;
+}
+
+[data-theme="storybook"] .stage-pair .pair-upper {
+  color: var(--g1-upper);
+}
+
+[data-theme="storybook"] .stage-phonics {
+  color: #C8553D;
+}
+
+[data-theme="storybook"] #stage-bar {
+  border-color: var(--border-warm);
+  box-shadow: 0 5px 0 var(--border-warm);
+}
+
+[data-theme="storybook"] .tool-pill {
+  border-color: var(--border-warm);
+  box-shadow: 0 3px 0 #CDBB9C;
+}
+
+[data-theme="storybook"] .tool-pill:active {
+  box-shadow: 0 1px 0 #CDBB9C;
+}
+
+[data-theme="storybook"] .toy-action-key {
+  border-color: var(--border-warm);
+  box-shadow: 0 6px 0 #CDBB9C;
+}
+
+[data-theme="storybook"] .toy-action-key:active {
+  box-shadow: 0 1px 0 #CDBB9C;
+}
+
+[data-theme="storybook"] .tool-pill.is-playing {
+  background: #C8553D;
+  border-color: #A2412D;
+  box-shadow: 0 3px 0 #A2412D;
+}
+
+[data-theme="storybook"] .toy-action-key.is-playing {
+  background: #C8553D;
+  border-color: #A2412D;
+  box-shadow: 0 6px 0 #A2412D;
+}
+
+[data-theme="storybook"] .brand-badge {
+  background: var(--g0-bg);
+  border-color: var(--g0-border);
+  box-shadow: 0 4px 0 var(--g0-lip);
+  color: var(--g0-upper);
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB74D"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF8EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="44" y="44" width="424" height="404" rx="84" fill="url(#card)" stroke="#F5A623" stroke-width="14"/>
+  <text x="155" y="295" font-family="'Fredoka', 'Comic Sans MS', sans-serif" font-size="210" font-weight="700" fill="#E65100" text-anchor="middle">A</text>
+  <text x="342" y="302" font-family="'Fredoka', 'Comic Sans MS', sans-serif" font-size="185" font-weight="700" fill="#00897B" text-anchor="middle">a</text>
+  <circle cx="110" cy="110" r="18" fill="#FF7043"/>
+  <circle cx="402" cy="116" r="14" fill="#29B6F6"/>
+  <path d="M395 360c14-20 42-14 42 10 0 22-42 52-42 52s-42-30-42-52c0-24 28-30 42-10z" fill="#FF5252"/>
+</svg>

@@ -1,0 +1,210 @@
+{
+  "A": {
+    "source_file": "phonemes_src/bblodget/a.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/a.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "B": {
+    "source_file": "phonemes_src/bblodget/b.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/b.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "C": {
+    "source_file": "phonemes_src/bblodget/c.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/c.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "D": {
+    "source_file": "phonemes_src/bblodget/d.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/d.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "E": {
+    "source_file": "phonemes_src/bblodget/e.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/e.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "F": {
+    "source_file": "phonemes_src/bblodget/f.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/f.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "G": {
+    "source_file": "phonemes_src/bblodget/g.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/g.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "H": {
+    "source_file": "phonemes_src/bblodget/h.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/h.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "I": {
+    "source_file": "phonemes_src/bblodget/i.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/i.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "J": {
+    "source_file": "phonemes_src/bblodget/j.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/j.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "K": {
+    "source_file": "phonemes_src/bblodget/k.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/k.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "L": {
+    "source_file": "phonemes_src/bblodget/l.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/l.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "M": {
+    "source_file": "phonemes_src/bblodget/m.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/m.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "N": {
+    "source_file": "phonemes_src/bblodget/n.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/n.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "O": {
+    "source_file": "phonemes_src/bblodget/o.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/o.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "P": {
+    "source_file": "phonemes_src/bblodget/p.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/p.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "Q": {
+    "source_file": "phonemes_src/bblodget/q.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/q.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "R": {
+    "source_file": "phonemes_src/bblodget/r.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/r.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "S": {
+    "source_file": "phonemes_src/bblodget/s.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/s.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "T": {
+    "source_file": "phonemes_src/bblodget/t.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/t.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "U": {
+    "source_file": "phonemes_src/bblodget/u.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/u.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "V": {
+    "source_file": "phonemes_src/bblodget/v.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/v.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "W": {
+    "source_file": "phonemes_src/bblodget/w.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/w.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "X": {
+    "source_file": "phonemes_src/bblodget/x.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/x.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "Y": {
+    "source_file": "phonemes_src/bblodget/y.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/y.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "Z": {
+    "source_file": "phonemes_src/bblodget/z.ogg",
+    "url": "https://raw.githubusercontent.com/bblodget/Letter_Sounds/main/sounds/z.ogg",
+    "page_url": "https://github.com/bblodget/Letter_Sounds",
+    "author": "Brandon Blodget",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  }
+}

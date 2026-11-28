@@ -1,0 +1,18 @@
+{
+  "name": "ABC 自然拼读小键盘",
+  "short_name": "ABC拼读",
+  "description": "适合手机和平板的幼儿26个字母点读、自然拼读小剧场、手指描红与找字母小游戏",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FFF8EC",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
