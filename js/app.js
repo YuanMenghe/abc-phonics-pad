@@ -214,10 +214,14 @@ class AbcPhonicsApp {
         this._handleLetterTap(item, btn, idx);
         return;
       }
-      if (e.key === 'ArrowRight' && this.mode === 'learn') {
-        this._stepLetter(1);
-      } else if (e.key === 'ArrowLeft' && this.mode === 'learn') {
-        this._stepLetter(-1);
+      if (this.mode === 'learn' && this.elTheaterPanel.dataset.view === 'detail') {
+        if (e.key === 'ArrowRight') {
+          this._stepLetter(1);
+        } else if (e.key === 'ArrowLeft') {
+          this._stepLetter(-1);
+        } else if (e.key === 'Escape') {
+          this.theater.showOverview();
+        }
       }
     });
 
