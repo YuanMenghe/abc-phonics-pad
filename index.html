@@ -97,44 +97,50 @@
       </section>
 
       <!-- Independent Learn Page (visible when data-mode="learn") -->
-      <aside id="theater-panel" data-group="0" aria-label="字母看一看">
+      <aside id="theater-panel" data-group="0" data-view="overview" aria-label="字母看一看">
         <div class="theater-card">
-          <div class="theater-head">
-            <button type="button" id="theater-prev" class="nav-circle" aria-label="上一个字母">‹</button>
-            <div class="theater-title-group">
-              <div id="theater-letter-pair" class="theater-pair">
-                <span class="pair-upper">A</span><span class="pair-lower">a</span>
+          <section id="learn-overview" class="learn-overview" aria-label="26个手写体字母表">
+            <p class="overview-hint">点一个字母，看手写笔顺和发音动画</p>
+            <div id="overview-grid" class="overview-grid"></div>
+          </section>
+
+          <div id="learn-detail" class="learn-detail">
+            <div class="theater-head">
+              <button type="button" id="theater-prev" class="nav-circle" aria-label="上一个字母">‹</button>
+              <div class="theater-title-group">
+                <div id="theater-letter-pair" class="theater-pair">
+                  <span class="pair-upper">A</span><span class="pair-lower">a</span>
+                </div>
+                <span id="theater-type-badge" class="type-badge is-vowel">👑 元音宝宝</span>
               </div>
-              <span id="theater-type-badge" class="type-badge is-vowel">👑 元音宝宝</span>
-            </div>
-            <div class="theater-head-actions">
-              <button type="button" id="theater-next" class="nav-circle" aria-label="下一个字母">›</button>
-            </div>
-          </div>
-
-          <p id="theater-shape-tip" class="shape-tip">大 A 像尖尖小房子，小 a 圆圆单肚皮！</p>
-
-          <div id="theater-hero" class="theater-hero">
-            <div id="view-show" class="hero-view active">
-              <div id="video-player-wrap" class="video-wrap">
-                <video id="theater-video" controls playsinline preload="metadata"></video>
-                <button type="button" id="video-play-btn" class="big-replay-btn">▶ 点我看视频</button>
+              <div class="theater-head-actions">
+                <button type="button" id="theater-home" class="nav-circle" aria-label="返回字母表" title="返回字母表">⊞</button>
+                <button type="button" id="theater-next" class="nav-circle" aria-label="下一个字母">›</button>
               </div>
+            </div>
 
-              <div id="svg-show-stage" class="svg-show-stage active">
-                <svg id="show-strokes-svg" viewBox="0 0 400 205" aria-label="字母笔顺动画"></svg>
-                <button type="button" id="show-replay-btn" class="big-replay-btn">▶ 再看一遍</button>
-                <div class="show-footer">
-                  <div class="show-popups">
-                    <span id="show-emoji-pop" class="show-emoji-pop">🍎</span>
-                    <span id="show-phonics-pop" class="show-phonics-pop">/æ/ · apple</span>
+            <div id="theater-hero" class="theater-hero">
+              <div id="view-show" class="hero-view active">
+                <div id="video-player-wrap" class="video-wrap">
+                  <video id="theater-video" controls playsinline preload="metadata"></video>
+                  <button type="button" id="video-play-btn" class="big-replay-btn">▶ 点我看视频</button>
+                </div>
+
+                <div id="svg-show-stage" class="svg-show-stage active">
+                  <svg id="show-strokes-svg" viewBox="0 0 400 205" aria-label="字母笔顺动画"></svg>
+                  <button type="button" id="show-replay-btn" class="big-replay-btn">▶ 再看一遍</button>
+                  <div class="show-footer">
+                    <div class="show-popups">
+                      <span id="show-emoji-pop" class="show-emoji-pop">🍎</span>
+                      <span id="show-phonics-pop" class="show-phonics-pop">/æ/ · apple</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <nav id="learn-picker" class="learn-picker" aria-label="选择字母"></nav>
+            <nav id="learn-picker" class="learn-picker" aria-label="选择字母"></nav>
+          </div>
         </div>
       </aside>
     </main>

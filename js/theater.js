@@ -1,9 +1,7 @@
 /**
  * Independent "看一看" (Learn) page controller:
- * - Header (< A a 👑 >) + shape tip
- * - Center Stage: Sequential numbered + arrow stroke animation (uppercase -> lowercase with name + phonics voice)
- *   followed automatically by the letter video (with native controls), or static guide + single big Replay button
- * - Bottom A-Z letter picker bar
+ * - Overview view: 26 handwritten (stroke-path) uppercase + lowercase letters grid; zero playback until user taps a letter
+ * - Detail view: Header (< A a 👑 ⊞ >), center stroke animation + letter video + bottom multi-row A-Z picker bar
  */
 
 import { LETTERS_DATA } from './letters-data.js';
@@ -25,17 +23,20 @@ export class LetterTheater {
     this.showToken = 0;
 
     this._cacheElements();
+    this._renderOverview();
     this._renderPicker();
     this._bindEvents();
     this._loadVideoManifest();
+    this.rootEl.dataset.view = 'overview';
   }
 
   _cacheElements() {
     this.elPair = this.rootEl.querySelector('#theater-letter-pair');
     this.elBadge = this.rootEl.querySelector('#theater-type-badge');
-    this.elShapeTip = this.rootEl.querySelector('#theater-shape-tip');
     this.elPrevBtn = this.rootEl.querySelector('#theater-prev');
+    this.elHomeBtn = this.rootEl.querySelector('#theater-home');
     this.elNextBtn = this.rootEl.querySelector('#theater-next');
+    this.elOverviewGrid = this.rootEl.querySelector('#overview-grid');
 
     this.elVideo = this.rootEl.querySelector('#theater-video');
     this.elVideoWrap = this.rootEl.querySelector('#video-player-wrap');
@@ -48,6 +49,64 @@ export class LetterTheater {
 
     this.elPicker = this.rootEl.querySelector('#learn-picker');
     this.pickerButtons = new Map();
+  }
+
+  _renderOverview() {
+    if (!this.elOverviewGrid) return;
+    this.elOverviewGrid.innerHTML = '';
+
+    LETTERS_DATA.forEach((item) => {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = `overview-cell group-${item.group}${item.isVowel ? ' is-vowel' : ''}`;
+      cell.dataset.letter = item.letter;
+      cell.setAttribute('aria-label', `查看字母 ${item.letter} ${item.lower}`);
+
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('viewBox', '0 12 400 212');
+      svg.setAttribute('class', 'ov-svg');
+      svg.setAttribute('aria-hidden', 'true');
+
+      for (const [y, cls] of [
+        [88, 'ov-guide-mid'],
+        [172, 'ov-guide-base'],
+      ]) {
+        const line = document.createElementNS(SVG_NS, 'line');
+        line.setAttribute('x1', '12');
+        line.setAttribute('x2', '388');
+        line.setAttribute('y1', String(y));
+        line.setAttribute('y2', String(y));
+        line.setAttribute('class', cls);
+        svg.appendChild(line);
+      }
+
+      const appendStrokes = (strokes, transformStr, pathClass) => {
+        const group = document.createElementNS(SVG_NS, 'g');
+        group.setAttribute('transform', transformStr);
+        strokes.forEach((d) => {
+          const path = document.createElementNS(SVG_NS, 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('class', pathClass);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke-width', '22');
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('stroke-linejoin', 'round');
+          group.appendChild(path);
+        });
+        svg.appendChild(group);
+      };
+
+      appendStrokes(item.strokes.upper, 'translate(8, 6)', 'ov-path-upper');
+      appendStrokes(item.strokes.lower, 'translate(188, 6)', 'ov-path-lower');
+
+      cell.appendChild(svg);
+      cell.addEventListener('click', () => {
+        if (typeof this.onPick === 'function') {
+          this.onPick(item.letter);
+        }
+      });
+      this.elOverviewGrid.appendChild(cell);
+    });
   }
 
   _renderPicker() {
@@ -72,6 +131,9 @@ export class LetterTheater {
 
   _bindEvents() {
     this.elPrevBtn.addEventListener('click', () => this.onNavigate(-1));
+    if (this.elHomeBtn) {
+      this.elHomeBtn.addEventListener('click', () => this.showOverview());
+    }
     this.elNextBtn.addEventListener('click', () => this.onNavigate(1));
     this.elReplayBtn.addEventListener('click', () => this._startShow());
 
@@ -132,6 +194,12 @@ export class LetterTheater {
     }
   }
 
+  showOverview() {
+    this._stopMedia();
+    this.audio.stopVoice();
+    this.rootEl.dataset.view = 'overview';
+  }
+
   stop() {
     this._stopMedia();
     this.audio.stopVoice();
@@ -142,19 +210,15 @@ export class LetterTheater {
     this._stopMedia();
     this.currentLetter = letterObj;
 
+    this.rootEl.dataset.view = 'detail';
     this.rootEl.dataset.group = String(letterObj.group);
     this.elPair.innerHTML = `<span class="pair-upper">${letterObj.letter}</span><span class="pair-lower">${letterObj.lower}</span>`;
     this.elBadge.textContent = letterObj.isVowel ? '👑 元音宝宝' : '✨ 辅音伙伴';
     this.elBadge.classList.toggle('is-vowel', letterObj.isVowel);
-    this.elShapeTip.textContent = letterObj.shapeTip;
 
     this.pickerButtons.forEach((btn, key) => {
       btn.classList.toggle('is-active', key === letterObj.letter);
     });
-    const activeBtn = this.pickerButtons.get(letterObj.letter);
-    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
-      activeBtn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-    }
 
     if (autoPlayShow) {
       this._startShow();

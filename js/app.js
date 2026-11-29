@@ -98,7 +98,7 @@ class AbcPhonicsApp {
       },
     });
 
-    this.theater.setLetter(this.selectedLetter, { autoPlayShow: false });
+    this.theater.showOverview();
   }
 
   _isWideLandscape() {
@@ -193,7 +193,9 @@ class AbcPhonicsApp {
     this.elRandomBtn.addEventListener('click', () => this.pickRandomLetter());
 
     this.elStageLearnBtn.addEventListener('click', () => {
+      const target = this.selectedLetter;
       this.setMode('learn');
+      this._selectLetterForLearn(target);
     });
 
     this.elStageBar.addEventListener('click', (e) => {
@@ -256,7 +258,7 @@ class AbcPhonicsApp {
     }
 
     if (mode === 'learn') {
-      this.theater.setLetter(this.selectedLetter, { autoPlayShow: true });
+      this.theater.showOverview();
     }
   }
 
@@ -463,18 +465,22 @@ class AbcPhonicsApp {
 
     if (!this.elStageWords) return;
     this.elStageWords.innerHTML = '';
+    const maxWordLen = Math.max(3, ...item.words.map((w) => w.word.length));
     item.words.forEach((w) => {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'stage-word-chip';
+      chip.style.setProperty('--len', String(maxWordLen));
       const wordHtml = [...w.word]
         .map((ch, charIdx) => (charIdx === w.hlIndex ? `<span class="hl-char">${ch}</span>` : ch))
         .join('');
       chip.innerHTML = `
-        <span class="chip-emoji" aria-hidden="true">${w.emoji}</span>
-        <span class="chip-text">
-          <span class="chip-en">${wordHtml}</span>
-          <span class="chip-zh">${w.zh}</span>
+        <span class="chip-inner">
+          <span class="chip-emoji" aria-hidden="true">${w.emoji}</span>
+          <span class="chip-text">
+            <span class="chip-en">${wordHtml}</span>
+            <span class="chip-zh">${w.zh}</span>
+          </span>
         </span>
       `;
       chip.addEventListener('click', (e) => {
