@@ -78,7 +78,12 @@ export class AudioEngine {
 
     for (const item of items) {
       if (this.playToken !== myToken) return false;
-      const ok = await this._playSingle(item.mp3, item.fallbackText, myToken);
+      if (item && Number.isFinite(item.pauseMs) && item.pauseMs > 0) {
+        await new Promise((r) => setTimeout(r, item.pauseMs));
+        if (this.playToken !== myToken) return false;
+        continue;
+      }
+      const ok = await this._playSingle(item.mp3, item.fallbackText, myToken, item.rate);
       if (!ok || this.playToken !== myToken) return false;
     }
 
@@ -88,9 +93,9 @@ export class AudioEngine {
     return true;
   }
 
-  _playSingle(mp3Path, fallbackText, myToken) {
+  _playSingle(mp3Path, fallbackText, myToken, rate = VOICE_RATE) {
     if (!mp3Path || this.missingClips.has(mp3Path)) {
-      return this._speakFallback(fallbackText, myToken);
+      return this._speakFallback(fallbackText, myToken, rate);
     }
 
     return new Promise((resolve) => {
@@ -106,10 +111,13 @@ export class AudioEngine {
       const onError = () => {
         this.missingClips.add(mp3Path);
         cleanup();
-        this._speakFallback(fallbackText, myToken).then((ok) => {
+        this._speakFallback(fallbackText, myToken, rate).then((ok) => {
           settled = true;
           resolve(ok);
         });
+      };
+      const onMeta = () => {
+        this.voiceEl.playbackRate = rate;
       };
 
       const checkInterrupt = setInterval(() => {
@@ -122,12 +130,15 @@ export class AudioEngine {
         clearInterval(checkInterrupt);
         this.voiceEl.removeEventListener('ended', onEnded);
         this.voiceEl.removeEventListener('error', onError);
+        this.voiceEl.removeEventListener('loadedmetadata', onMeta);
       };
 
       this.voiceEl.addEventListener('ended', onEnded, { once: true });
       this.voiceEl.addEventListener('error', onError, { once: true });
+      this.voiceEl.addEventListener('loadedmetadata', onMeta, { once: true });
       this.voiceEl.src = mp3Path;
-      this.voiceEl.playbackRate = VOICE_RATE;
+      this.voiceEl.defaultPlaybackRate = rate;
+      this.voiceEl.playbackRate = rate;
       this.voiceEl.preservesPitch = true;
       this.voiceEl.webkitPreservesPitch = true;
       this.voiceEl.mozPreservesPitch = true;
@@ -145,7 +156,7 @@ export class AudioEngine {
     });
   }
 
-  _speakFallback(text, myToken) {
+  _speakFallback(text, myToken, rate = VOICE_RATE) {
     if (!text || !('speechSynthesis' in window) || this.playToken !== myToken) {
       return Promise.resolve(this.playToken === myToken);
     }
@@ -153,7 +164,7 @@ export class AudioEngine {
     return new Promise((resolve) => {
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'en-US';
-      utter.rate = 0.7;
+      utter.rate = rate >= 1 ? 0.9 : 0.7;
       utter.pitch = 1.08;
       utter.onend = () => resolve(this.playToken === myToken);
       utter.onerror = () => resolve(false);
@@ -186,24 +197,33 @@ export class AudioEngine {
   }
 
   speakGamePrompt(challengeType, letterObj) {
+    const L = letterObj.letter;
+    const twice = (mp3, fallbackText) => [
+      { mp3, fallbackText, rate: 1.0 },
+      { pauseMs: 450 },
+      { mp3, fallbackText, rate: 0.8 },
+    ];
     if (challengeType === 'write') {
-      return this.speakName(letterObj.letter);
+      return this.playSequence(twice(`./audio/name/${L}.mp3`, L));
     }
     if (challengeType === 'letter') {
       return this.playSequence([
-        { mp3: './audio/sfx/find_letter.mp3', fallbackText: 'Can you find the letter' },
-        { mp3: `./audio/name/${letterObj.letter}.mp3`, fallbackText: letterObj.letter },
+        { mp3: './audio/sfx/find_letter.mp3', fallbackText: 'Can you find the letter', rate: 1.0 },
+        { pauseMs: 200 },
+        ...twice(`./audio/name/${L}.mp3`, L),
       ]);
     }
     if (challengeType === 'sound') {
       return this.playSequence([
-        { mp3: './audio/sfx/find_sound.mp3', fallbackText: 'Which letter makes this sound?' },
-        { mp3: `./audio/sound/${letterObj.letter}.mp3`, fallbackText: letterObj.phonicsLabel },
+        { mp3: './audio/sfx/find_sound.mp3', fallbackText: 'Which letter makes this sound?', rate: 1.0 },
+        { pauseMs: 200 },
+        ...twice(`./audio/sound/${L}.mp3`, letterObj.phonicsLabel),
       ]);
     }
     return this.playSequence([
-      { mp3: './audio/sfx/find_baby.mp3', fallbackText: 'Find the little baby for' },
-      { mp3: `./audio/name/${letterObj.letter}.mp3`, fallbackText: letterObj.letter },
+      { mp3: './audio/sfx/find_baby.mp3', fallbackText: 'Find the little baby for', rate: 1.0 },
+      { pauseMs: 200 },
+      ...twice(`./audio/name/${L}.mp3`, L),
     ]);
   }
 

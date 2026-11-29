@@ -95,7 +95,7 @@ export class FindGame {
 
     this.elWriteRepeatBtn.addEventListener('click', () => {
       if (this.target) {
-        this.audio.speakName(this.target.letter);
+        this.audio.speakGamePrompt('write', this.target);
       }
     });
 
