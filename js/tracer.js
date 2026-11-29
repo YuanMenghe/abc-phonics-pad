@@ -101,6 +101,15 @@ export class LetterTracer {
     const side = Math.floor(Math.min(rect.width - 16, rect.height - 16));
     if (side < 20) return;
 
+    const offX = Math.round((parent.clientWidth - side) / 2);
+    const offY = Math.round((parent.clientHeight - side) / 2);
+    const leftPx = `${offX}px`;
+    const topPx = `${offY}px`;
+    this.svgEl.style.left = leftPx;
+    this.svgEl.style.top = topPx;
+    this.canvasEl.style.left = leftPx;
+    this.canvasEl.style.top = topPx;
+
     this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     const targetPx = Math.round(side * this.dpr);
     if (this.canvasCssSize === side && this.canvasEl.width === targetPx && this.canvasEl.height === targetPx) {
@@ -230,6 +239,17 @@ export class LetterTracer {
   }
 
   _toLogicalPoint(event) {
+    if (
+      event.target === this.canvasEl &&
+      Number.isFinite(event.offsetX) &&
+      Number.isFinite(event.offsetY) &&
+      this.canvasCssSize > 0
+    ) {
+      return {
+        x: (event.offsetX / this.canvasCssSize) * 200,
+        y: (event.offsetY / this.canvasCssSize) * 200,
+      };
+    }
     const rect = this.canvasEl.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 200;
     const y = ((event.clientY - rect.top) / rect.height) * 200;
