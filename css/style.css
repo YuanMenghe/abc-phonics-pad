@@ -1105,6 +1105,43 @@ button {
   object-fit: contain;
 }
 
+.video-loading {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(30, 27, 24, 0.8);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.video-loading.visible {
+  display: inline-flex;
+}
+
+.video-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.32);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: videoSpin 0.8s linear infinite;
+}
+
+@keyframes videoSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .svg-show-stage {
   position: relative;
   display: none;

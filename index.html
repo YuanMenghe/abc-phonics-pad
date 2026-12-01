@@ -122,7 +122,11 @@
             <div id="theater-hero" class="theater-hero">
               <div id="view-show" class="hero-view active">
                 <div id="video-player-wrap" class="video-wrap">
-                  <video id="theater-video" controls playsinline preload="metadata"></video>
+                  <video id="theater-video" controls playsinline webkit-playsinline preload="auto"></video>
+                  <div id="video-loading" class="video-loading" aria-live="polite">
+                    <span class="video-spinner" aria-hidden="true"></span>
+                    <span id="video-loading-text">视频加载中…</span>
+                  </div>
                   <button type="button" id="video-play-btn" class="big-replay-btn">▶ 点我看视频</button>
                 </div>
 

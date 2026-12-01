@@ -16,11 +16,14 @@ export class LetterTheater {
     this.onPick = onPick;
 
     this.currentLetter = null;
-    this.missingVideos = new Set();
     this.videoManifest = { segments: {} };
     this.showTimers = [];
     this.activeSegment = null;
     this.showToken = 0;
+    this._loadedVideoSrc = null;
+    this._videoActive = false;
+    this._preloadFailed = false;
+    this._videoStallTimer = null;
 
     this._cacheElements();
     this._renderOverview();
@@ -40,6 +43,8 @@ export class LetterTheater {
 
     this.elVideo = this.rootEl.querySelector('#theater-video');
     this.elVideoWrap = this.rootEl.querySelector('#video-player-wrap');
+    this.elVideoLoading = this.rootEl.querySelector('#video-loading');
+    this.elVideoLoadingText = this.rootEl.querySelector('#video-loading-text');
     this.elVideoPlayBtn = this.rootEl.querySelector('#video-play-btn');
     this.elSvgShowWrap = this.rootEl.querySelector('#svg-show-stage');
     this.elSvgShow = this.rootEl.querySelector('#show-strokes-svg');
@@ -144,18 +149,84 @@ export class LetterTheater {
       }
     });
 
+    this.elVideo.addEventListener('loadedmetadata', () => {
+      if (this._videoActive && this.activeSegment && typeof this.activeSegment.start === 'number') {
+        this.elVideo.currentTime = this.activeSegment.start;
+      }
+    });
+
+    this.elVideo.addEventListener('playing', () => {
+      this._clearVideoStallTimer();
+      this._setVideoLoading(false);
+      if (this.elVideoPlayBtn) {
+        this.elVideoPlayBtn.classList.remove('visible');
+      }
+    });
+
+    this.elVideo.addEventListener('canplay', () => {
+      if (!this.elVideo.paused) {
+        this._setVideoLoading(false);
+      }
+    });
+
+    this.elVideo.addEventListener('waiting', () => {
+      if (this._videoActive && !this.elVideo.paused) {
+        this._setVideoLoading(true, '视频缓冲中…');
+      }
+    });
+
+    this.elVideo.addEventListener('pause', () => {
+      this._setVideoLoading(false);
+    });
+
     this.elVideo.addEventListener('ended', () => {
+      this._videoActive = false;
+      this._clearVideoStallTimer();
+      this._setVideoLoading(false);
       this._renderStaticCard();
+    });
+
+    this.elVideo.addEventListener('error', () => {
+      if (!this._videoActive) {
+        this._preloadFailed = true;
+        return;
+      }
+      this._clearVideoStallTimer();
+      this._setVideoLoading(false);
+      this._showVideoPlayBtn('↻ 视频加载失败，点我重试');
     });
 
     if (this.elVideoPlayBtn) {
       this.elVideoPlayBtn.addEventListener('click', () => {
+        if (!this.currentLetter) return;
+        const token = this.showToken;
+        const { videoSrc, seg } = this._resolveVideo(this.currentLetter);
         this.elVideoPlayBtn.classList.remove('visible');
+        this.elVideoPlayBtn.textContent = '▶ 点我看视频';
         this.audio.stopVoice();
+        this._videoActive = true;
+        this.activeSegment = seg;
+        const needReload =
+          this._loadedVideoSrc !== videoSrc ||
+          this._preloadFailed ||
+          !!this.elVideo.error ||
+          this.elVideo.networkState === 3 ||
+          this.elVideo.readyState === 0;
+        if (needReload) {
+          this._ensureVideoLoaded(videoSrc, true);
+        }
+        if (this.elVideo.readyState < 3) {
+          this._setVideoLoading(true, '视频加载中…');
+        }
+        this._startVideoStallTimer(token);
         const playPromise = this.elVideo.play();
         if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {
-            this.elVideoPlayBtn.classList.add('visible');
+          playPromise.catch((err) => {
+            if (this.showToken !== token) return;
+            this._clearVideoStallTimer();
+            this._setVideoLoading(false);
+            const label = err && err.name === 'NotAllowedError' ? '▶ 点我看视频' : '↻ 点我重试';
+            this._showVideoPlayBtn(label);
           });
         }
       });
@@ -227,8 +298,73 @@ export class LetterTheater {
     }
   }
 
+  _resolveVideo(letterObj) {
+    const key = letterObj.letter;
+    const seg = this.videoManifest.segments?.[key];
+    return {
+      videoSrc: seg ? `./videos/${seg.file}` : `./videos/${key}.mp4`,
+      seg: seg || null,
+    };
+  }
+
+  _setVideoLoading(visible, text = '视频加载中…') {
+    if (this.elVideoLoadingText && text) {
+      this.elVideoLoadingText.textContent = text;
+    }
+    if (this.elVideoLoading) {
+      this.elVideoLoading.classList.toggle('visible', Boolean(visible));
+    }
+  }
+
+  _showVideoPlayBtn(label = '▶ 点我看视频') {
+    this._clearVideoStallTimer();
+    this._setVideoLoading(false);
+    if (this.elVideoPlayBtn) {
+      this.elVideoPlayBtn.textContent = label;
+      this.elVideoPlayBtn.classList.add('visible');
+    }
+  }
+
+  _clearVideoStallTimer() {
+    clearTimeout(this._videoStallTimer);
+    this._videoStallTimer = null;
+  }
+
+  _startVideoStallTimer(token) {
+    this._clearVideoStallTimer();
+    this._videoStallTimer = setTimeout(() => {
+      if (
+        this.showToken === token &&
+        this._videoActive &&
+        this.elVideo.readyState < 2 &&
+        !(this.elVideoPlayBtn && this.elVideoPlayBtn.classList.contains('visible'))
+      ) {
+        this._showVideoPlayBtn('↻ 网络较慢，点我重试');
+      }
+    }, 10000);
+  }
+
+  _ensureVideoLoaded(videoSrc, forceReload = false) {
+    if (
+      forceReload ||
+      this._loadedVideoSrc !== videoSrc ||
+      this._preloadFailed ||
+      this.elVideo.error ||
+      this.elVideo.networkState === 3
+    ) {
+      this._loadedVideoSrc = videoSrc;
+      this._preloadFailed = false;
+      this.elVideo.preload = 'auto';
+      this.elVideo.src = videoSrc;
+      this.elVideo.load();
+    }
+  }
+
   _stopMedia() {
     this.showToken += 1;
+    this._videoActive = false;
+    this._clearVideoStallTimer();
+    this._setVideoLoading(false);
     for (const timer of this.showTimers) {
       clearTimeout(timer);
     }
@@ -236,6 +372,7 @@ export class LetterTheater {
     this.activeSegment = null;
     if (this.elVideoPlayBtn) {
       this.elVideoPlayBtn.classList.remove('visible');
+      this.elVideoPlayBtn.textContent = '▶ 点我看视频';
     }
     try {
       this.elVideo.pause();
@@ -259,6 +396,8 @@ export class LetterTheater {
     this._stopMedia();
     const token = this.showToken;
     const letterObj = this.currentLetter;
+    const { videoSrc } = this._resolveVideo(letterObj);
+    this._ensureVideoLoaded(videoSrc, false);
 
     this.elVideoWrap.classList.remove('active');
     this.elSvgShowWrap.classList.add('active');
@@ -288,14 +427,7 @@ export class LetterTheater {
 
   _playVideoOrFallback(letterObj, token) {
     if (this.showToken !== token) return;
-    const key = letterObj.letter;
-    const seg = this.videoManifest.segments?.[key];
-    const videoSrc = seg ? `./videos/${seg.file}` : `./videos/${key}.mp4`;
-
-    if (this.missingVideos.has(videoSrc)) {
-      this._runEmojiFallback(letterObj, token);
-      return;
-    }
+    const { videoSrc, seg } = this._resolveVideo(letterObj);
 
     this.audio.stopVoice();
     this.elVideoWrap.classList.add('active');
@@ -303,43 +435,37 @@ export class LetterTheater {
     this.elReplayBtn.classList.remove('visible');
     if (this.elVideoPlayBtn) {
       this.elVideoPlayBtn.classList.remove('visible');
+      this.elVideoPlayBtn.textContent = '▶ 点我看视频';
     }
 
-    const cleanupProbe = () => {
-      this.elVideo.removeEventListener('loadeddata', onLoaded);
-      this.elVideo.removeEventListener('error', onError);
-    };
+    this._videoActive = true;
+    this.activeSegment = seg;
+    this._ensureVideoLoaded(videoSrc, false);
 
-    const onLoaded = () => {
-      cleanupProbe();
-      if (this.showToken !== token) return;
-      this.activeSegment = seg || null;
-      this.elVideo.currentTime = (seg && typeof seg.start === 'number') ? seg.start : 0;
-      const playPromise = this.elVideo.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          if (this.showToken !== token) return;
-          if (this.elVideoPlayBtn) {
-            this.elVideoPlayBtn.classList.add('visible');
-          }
-        });
-      }
-    };
+    if (this.elVideo.readyState >= 1) {
+      this.elVideo.currentTime = seg && typeof seg.start === 'number' ? seg.start : 0;
+    }
+    if (this.elVideo.readyState < 3) {
+      this._setVideoLoading(true, '视频加载中…');
+    }
+    this._startVideoStallTimer(token);
 
-    const onError = () => {
-      cleanupProbe();
-      this.missingVideos.add(videoSrc);
-      if (this.showToken !== token) return;
-      this._runEmojiFallback(letterObj, token);
-    };
-
-    this.elVideo.addEventListener('loadeddata', onLoaded, { once: true });
-    this.elVideo.addEventListener('error', onError, { once: true });
-    this.elVideo.src = videoSrc;
-    this.elVideo.load();
+    const playPromise = this.elVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch((err) => {
+        if (this.showToken !== token) return;
+        this._clearVideoStallTimer();
+        this._setVideoLoading(false);
+        const label = err && err.name === 'NotAllowedError' ? '▶ 点我看视频' : '↻ 视频加载失败，点我重试';
+        this._showVideoPlayBtn(label);
+      });
+    }
   }
 
   _runEmojiFallback(letterObj, token) {
+    this._videoActive = false;
+    this._clearVideoStallTimer();
+    this._setVideoLoading(false);
     this.elVideoWrap.classList.remove('active');
     this.elSvgShowWrap.classList.add('active');
     this._buildShowSvg(letterObj, false);
@@ -360,6 +486,9 @@ export class LetterTheater {
 
   _renderStaticCard() {
     if (!this.currentLetter) return;
+    this._videoActive = false;
+    this._clearVideoStallTimer();
+    this._setVideoLoading(false);
     this.elVideoWrap.classList.remove('active');
     this.elSvgShowWrap.classList.add('active');
     this.elEmojiPop.classList.remove('visible');

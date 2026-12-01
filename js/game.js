@@ -43,15 +43,15 @@ export class FindGame {
   _loadScore() {
     try {
       const raw = parseInt(localStorage.getItem(SCORE_STORAGE_KEY) || '0', 10);
-      return Number.isFinite(raw) && raw > 0 ? raw : 0;
+      return Number.isFinite(raw) && raw > 0 && raw < 100 ? raw : 0;
     } catch {
       return 0;
     }
   }
 
-  _saveScore() {
+  _saveScore(value = this.score) {
     try {
-      localStorage.setItem(SCORE_STORAGE_KEY, String(this.score));
+      localStorage.setItem(SCORE_STORAGE_KEY, String(value));
     } catch {
       // Ignore storage failures
     }
@@ -173,13 +173,16 @@ export class FindGame {
   }
 
   addScore(points) {
-    this.score += points;
-    this._saveScore();
+    if (!points || points <= 0) return false;
+    const reachedGoal = this.score + points >= 100;
+    this.score = reachedGoal ? 100 : this.score + points;
     this._syncScoreUI();
-    if (this.score >= 100) {
+    if (reachedGoal) {
+      this._saveScore(0);
       this._showReward();
       return true;
     }
+    this._saveScore();
     return false;
   }
 
@@ -336,7 +339,14 @@ export class FindGame {
 
   _winRound(correctEl) {
     this.locked = true;
-    this.elPromptText.textContent = `太棒啦！就是 ${this.target.letter} ${this.target.lower}！🎉`;
+    const points = this.wrongCount === 0 ? 2 : this.wrongCount === 1 ? 1 : 0;
+    if (points === 2) {
+      this.elPromptText.textContent = `太棒啦！一次答对，就是 ${this.target.letter} ${this.target.lower}！+2分 🎉`;
+    } else if (points === 1) {
+      this.elPromptText.textContent = `答对啦！就是 ${this.target.letter} ${this.target.lower}！+1分 👍`;
+    } else {
+      this.elPromptText.textContent = `找到啦！就是 ${this.target.letter} ${this.target.lower}！（提示后不加分，下一题加油）`;
+    }
 
     if (correctEl) {
       correctEl.classList.add('is-correct');
@@ -347,7 +357,7 @@ export class FindGame {
       this.onCelebrate();
     }
 
-    if (this.addScore(2)) return;
+    if (points > 0 && this.addScore(points)) return;
 
     this._nextTimer = setTimeout(() => {
       this.nextRound();
