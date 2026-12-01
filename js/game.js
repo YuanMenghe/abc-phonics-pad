@@ -128,6 +128,11 @@ export class FindGame {
     clearTimeout(this._rewardTimer);
     this._closeWriteModal();
     this.rewardEl.classList.remove('visible');
+    if (this.score >= 100) {
+      this.score = 0;
+      this._saveScore(0);
+      this._syncScoreUI();
+    }
     this.onClearHints();
   }
 

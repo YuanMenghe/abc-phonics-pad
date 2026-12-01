@@ -211,9 +211,11 @@ export class LetterTheater {
           this._preloadFailed ||
           !!this.elVideo.error ||
           this.elVideo.networkState === 3 ||
-          this.elVideo.readyState === 0;
+          this.elVideo.readyState < 2;
         if (needReload) {
           this._ensureVideoLoaded(videoSrc, true);
+        } else if (this.elVideo.ended) {
+          this.elVideo.currentTime = seg && typeof seg.start === 'number' ? seg.start : 0;
         }
         if (this.elVideo.readyState < 3) {
           this._setVideoLoading(true, '视频加载中…');

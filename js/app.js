@@ -94,7 +94,7 @@ class AbcPhonicsApp {
         this.keyElements.get(letter)?.classList.add('hint-pulse');
       },
       onClearHints: () => {
-        this.keyElements.forEach((el) => el.classList.remove('hint-pulse'));
+        this.keyElements.forEach((el) => el.classList.remove('hint-pulse', 'is-correct', 'is-wrong'));
       },
     });
 
